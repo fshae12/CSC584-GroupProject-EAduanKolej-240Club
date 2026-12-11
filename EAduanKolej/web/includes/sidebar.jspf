@@ -1,0 +1,43 @@
+<c:set var="u" value="${sessionScope.loggedInUser}"/>
+<c:choose>
+    <c:when test="${sessionScope.role eq 'technician'}">
+        <c:set var="uname" value="${u.technicianName}"/>
+        <c:set var="ulabel" value="TECHNICIAN"/>
+    </c:when>
+    <c:when test="${sessionScope.role eq 'admin'}">
+        <c:set var="uname" value="${u.adminName}"/>
+        <c:set var="ulabel" value="ADMIN"/>
+    </c:when>
+    <c:otherwise>
+        <c:set var="uname" value="${u.studentName}"/>
+        <c:set var="ulabel" value="STUDENT"/>
+    </c:otherwise>
+</c:choose>
+<c:set var="nameParts" value="${fn:split(uname, ' ')}"/>
+<aside class="sb">
+    <div class="brand"><div class="lg">EA</div><div><b>E-ADUAN KOLEJ</b><small>HOSTEL MAINTENANCE</small></div></div>
+    <div class="ucard">
+        <div class="r">
+            <div class="av">${fn:toUpperCase(fn:substring(nameParts[0], 0, 1))}${fn:length(nameParts) gt 1 ? fn:toUpperCase(fn:substring(nameParts[1], 0, 1)) : ''}</div>
+            <div><b><c:out value="${uname}"/></b><small>${ulabel}</small></div>
+        </div>
+        <a class="so" href="LogoutServlet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v9"/><path d="M6.3 7.3a8 8 0 1 0 11.4 0"/></svg> Sign out</a>
+    </div>
+    <c:choose>
+        <c:when test="${sessionScope.role eq 'technician'}">
+            <a class="nav-i ${active eq 'assigned' ? 'on' : ''}" href="TechnicianDashboardServlet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg>Assigned Tickets</a>
+            <c:if test="${active eq 'update'}">
+                <span class="nav-i on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="M13 7l4 4"/></svg>Update Status</span>
+            </c:if>
+        </c:when>
+        <c:when test="${sessionScope.role eq 'admin'}">
+            <a class="nav-i ${active eq 'dashboard' ? 'on' : ''}" href="AdminDashboardServlet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Dashboard</a>
+            <a class="nav-i ${active eq 'tickets' ? 'on' : ''}" href="ManageTicketsServlet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg>View Tickets</a>
+        </c:when>
+        <c:otherwise>
+            <a class="nav-i ${active eq 'dashboard' ? 'on' : ''}" href="StudentDashboardServlet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Dashboard</a>
+            <a class="nav-i ${active eq 'complaint' ? 'on' : ''}" href="NewComplaintServlet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>New Complaint</a>
+            <a class="nav-i ${active eq 'tickets' ? 'on' : ''}" href="MyTicketsServlet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>My Tickets</a>
+        </c:otherwise>
+    </c:choose>
+</aside>
