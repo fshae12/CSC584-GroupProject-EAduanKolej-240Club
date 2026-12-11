@@ -1,0 +1,14 @@
+<c:set var="cat" value="${null}"/>
+<c:forEach items="${categories}" var="cc">
+    <c:if test="${cc.categoryId eq t.categoryId}"><c:set var="cat" value="${cc}"/></c:if>
+</c:forEach>
+<c:choose>
+    <c:when test="${t.statusId eq 1}"><c:set var="stName" value="Pending"/><c:set var="stCls" value="p-pending"/></c:when>
+    <c:when test="${t.statusId eq 2}"><c:set var="stName" value="In Progress"/><c:set var="stCls" value="p-progress"/></c:when>
+    <c:otherwise><c:set var="stName" value="Resolved"/><c:set var="stCls" value="p-resolved"/></c:otherwise>
+</c:choose>
+<c:choose>
+    <c:when test="${cat.priorityLevel eq 'High'}"><c:set var="prCls" value="p-high"/></c:when>
+    <c:when test="${cat.priorityLevel eq 'Medium'}"><c:set var="prCls" value="p-medium"/></c:when>
+    <c:otherwise><c:set var="prCls" value="p-low"/></c:otherwise>
+</c:choose>
